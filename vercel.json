@@ -2,29 +2,26 @@
   "version": 2,
   "builds": [
     {
-      "src": "danmu_api/worker.js",
-      "use": "@vercel/node",
-      "config": {
-        "maxDuration": 60
-      }
+      "src": "danmu_api/vercel-entry.js",
+      "use": "@vercel/node"
     }
   ],
   "routes": [
     {
       "src": "/",
-      "dest": "/danmu_api/worker.js"
+      "dest": "/danmu_api/vercel-entry.js"
     },
     {
       "src": "/api/(.*)",
-      "dest": "/danmu_api/worker.js"
+      "dest": "/danmu_api/vercel-entry.js"
     },
     {
       "src": "/([^/]+)/api/(.*)",
-      "dest": "/danmu_api/worker.js"
+      "dest": "/danmu_api/vercel-entry.js"
     },
     {
       "src": "/(.*)",
-      "dest": "/danmu_api/worker.js"
+      "dest": "/danmu_api/vercel-entry.js"
     }
   ]
 }
